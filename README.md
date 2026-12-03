@@ -24,7 +24,7 @@
 
 平时的用法：让它拉一份数据，算一算，画个图，出一份 Excel 或 PDF；或者让它写一个小工具页面，直接发布成内部应用。下面的工具类项目，大部分就是这样跑在它上面的微应用。
 
-<img src="https://raw.githubusercontent.com/chenminghuan-cn/pi-cloud/main/assets/architecture.png" alt="pi-cloud 架构" width="100%">
+<img src="https://raw.githubusercontent.com/chenminghuan-cn/pi-cloud/main/assets/architecture-v2.png" alt="pi-cloud 架构" width="100%">
 
 **工作台里有什么**
 
