@@ -47,6 +47,17 @@
 | [抖音浏览器池](https://github.com/chenminghuan-cn/douyin-browser-pool) | 多开 Chrome、持久登录态，脚本通过 cookie 或 CDP 直接复用 | Node · CDP · Playwright |
 | [水印解析](https://github.com/chenminghuan-cn/watermark-reveal) | 把截图里几乎看不见的水印放大到能读出来，纯前端 | React · Vite |
 
+## 产品经理时期的项目
+
+转写代码之前，我在游戏发行公司做产品经理，负责下面几套内部系统的产品设计。每个仓库里都有功能地图和产品架构图。
+
+| 项目 | 解决什么问题 | 关键设计 |
+|---|---|---|
+| [多租户业务平台](https://github.com/chenminghuan-cn/multi-tenant-platform) | 十几个业务系统统一登录、统一入口、统一管人和权限 | 功能权限和数据权限分两层；以项目为授权单位，可以开放给合作企业；全站水印 |
+| [BI 系统](https://github.com/chenminghuan-cn/bi-platform) | 投放、归因、游戏、素材、直播的数据口径统一，各角色自己取数 | 固定看板加自助看板；留存和 LTV 拆口径展示；订阅推送到群、嵌入飞书文档；假量分析 |
+| [创意中台](https://github.com/chenminghuan-cn/creative-hub) | 买量素材的生产、审核、入库、投放和复盘不再断档 | 项目规范和两道审批；素材统一编码；按标签复盘；直接从素材库批量建计划 |
+| [直播中台](https://github.com/chenminghuan-cn/live-ops-hub) | 直播间的互动数据和真实转化放到一块屏幕上 | 实时流量诊断；前端、投流、后端三类指标并排；评论、场记、热词对照复盘 |
+
 ## 开源项目
 
 ### [job-hunter-hub](https://github.com/chenminghuan-cn/job-hunter-hub)
