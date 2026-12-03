@@ -120,10 +120,6 @@
 
 ## 开源项目
 
-**[job-hunter-hub](https://github.com/chenminghuan-cn/job-hunter-hub)** · 我自己的应聘中台 `Python` `FastAPI` `React`
-
-8 个招聘渠道的岗位由我自己的 Agent 采集进来，中台负责幂等入库、状态机、JD 匹配预审和定制简历。对外用 A2A JSON-RPC，每个 Agent 有独立的 HMAC 签名，工具按权限分发：采集 Agent 碰不到联系人，预审 Agent 改不了原始数据。
-
 π 生态的小工具：[pi-web](https://github.com/chenminghuan-cn/pi-web)（Codex 风格的 Web UI）· [pi-session-index](https://github.com/chenminghuan-cn/pi-session-index)（会话列表 5.9s → 8ms，只读元信息、增量更新）
 
 ## 技术栈
@@ -148,5 +144,5 @@
 - 最喜欢的活：让 Agent 自己长出能部署的应用，生成、预览、版本化、回滚、自检全流程
 
 <div align="center">
-<sub>用 <a href="https://github.com/chenminghuan-cn/job-hunter-hub">job-hunter-hub</a> 管着自己的求职流程 · 想聊 Agent 平台 / AI 应用落地，邮件最快</sub>
+<sub>想聊 Agent 平台 / AI 应用落地，邮件最快</sub>
 </div>
