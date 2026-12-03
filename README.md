@@ -2,8 +2,10 @@
 
 <h1>陈明欢 · chenminghuan-cn</h1>
 
-<p><b>AI 应用工程师 · Agent 平台 / Product Engineer</b><br>
-产品出身，现在自己写系统 —— 从架构、前后端到 K8s 运维一个人走完。</p>
+<p><b>Agent 工程（运行时 · 沙箱 · 评测） · AI 产品 0→1</b><br>
+产品出身，现在自己写系统 —— 从需求、架构、前后端到 K8s 运维一个人走完。</p>
+
+<p><sub><i>Product manager turned engineer. I built pi-cloud solo: every teammate gets a Kubernetes sandbox with an AI agent, a terminal and a real browser. Credentials never enter the sandbox, risky actions need a human to approve, and every skill change is regression-tested before release. Before that, I designed the BI, attribution and live-streaming systems of a game publisher.</i></sub></p>
 
 <p>
   <a href="mailto:chenminghuan.cn@gmail.com"><img src="https://img.shields.io/badge/chenminghuan.cn@gmail.com-EA4335?logo=gmail&logoColor=white" alt="email"></a>
@@ -13,11 +15,11 @@
 
 </div>
 
-## 我擅长的三件事
+## 我擅长的事
 
-- **把 Agent 落进企业内网**：一个人从 0 到 1 做了 [pi-cloud](https://github.com/chenminghuan-cn/pi-cloud)，凭据不出平台、权限可收敛、成本可归集。让团队里不写代码的同事也能用它拉数、出报表、发布小工具
-- **懂游戏发行的数据链路**：做产品经理时设计过 [BI](https://github.com/chenminghuan-cn/bi-platform)、[创意中台](https://github.com/chenminghuan-cn/creative-hub)、[直播中台](https://github.com/chenminghuan-cn/live-ops-hub)；转写代码后又自己做了[付费预测回传](https://github.com/chenminghuan-cn/sps-postback)、[事件日志数仓](https://github.com/chenminghuan-cn/keeper)、[自动盯盘](https://github.com/chenminghuan-cn/ad-monitor)。从投放、归因到经营分析，整条链路都做过
-- **产品和工程一个人走完**：从把模糊的需求收敛成能验收的指标，到架构、前后端、K8s 运维，都自己来；习惯先跑通最小闭环，再往上加功能
+- **Agent 运行时与沙箱**：每人一个隔离的执行环境，按“申请 → 运行 → 空闲回收 → 自动唤醒”管理生命周期；沙箱状态由一个调和器统一驱动，工具调用都经过网关逐个鉴权，凭据不进沙箱。见 [pi-cloud](https://github.com/chenminghuan-cn/pi-cloud)
+- **Agent 评测与成本**：新旧技能版本配对测评，规则评分器专门抓“假完成”和越权。一次技能升级，把单题请求数从 24～90 次降到约 2.6 次，每次成功的 token 从约 20.8 万降到约 8.5 万。多 Agent 编排上线前，也先实测过耗时和成本
+- **把 AI 用进真实业务**：做过游戏发行的 [BI](https://github.com/chenminghuan-cn/bi-platform)、[创意中台](https://github.com/chenminghuan-cn/creative-hub)、[直播中台](https://github.com/chenminghuan-cn/live-ops-hub) 的产品经理；转写代码后做了[付费预测回传](https://github.com/chenminghuan-cn/sps-postback)、[人和 Agent 都能问数的数仓](https://github.com/chenminghuan-cn/keeper)、[抖音自动化平台](https://github.com/chenminghuan-cn/opspanda)。从需求收敛到上线运维，一个人走完
 
 ## 主力项目：pi-cloud
 
@@ -57,6 +59,11 @@
 - **镜像拆成三层**：运行时、应用代码、重依赖分开，平时只发很薄的应用层；样式改成在反向代理时注入，几秒钟全量生效
 - **产出了哪些文件，不靠模型猜**：看工具调用记录和执行前后的文件差异，再按规则过滤；模型只负责起标题
 - **技能改版前先跑测评**：同一批题，新旧版本各跑一遍，按规则打分（结果对不对、有没有编造、有没有乱动数据），不让模型给模型打分
+
+**测出来的数据**（详见 [README](https://github.com/chenminghuan-cn/pi-cloud#技能怎么测一套本地测评系统)）
+
+- **技能测评**：新旧版本跑同一批题，评分器是纯函数，查四类问题：结果对不对、证据是不是真的、有没有越权、请求多不多。标准答案由参考查询在测试前后现场算
+- **多 Agent 目标模式**：同一条调研需求，比普通会话慢 4.7 倍、贵 2.5 倍，但引用来源多 2.7 倍，“未核实”的标注多 4.2 倍。所以它只给值得这个成本的任务用
 
 一个人从 0 到 1：98 个接口、77 张表、60 个测试文件；沙箱唤醒从 30–40 秒降到 11 秒，应用镜像从 75 MB 降到 2.9 MB。
 
