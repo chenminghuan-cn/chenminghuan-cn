@@ -13,6 +13,12 @@
 
 </div>
 
+## 我擅长的三件事
+
+- **把 Agent 落进企业内网**：一个人从 0 到 1 做了 [pi-cloud](https://github.com/chenminghuan-cn/pi-cloud)，凭据不出平台、权限可收敛、成本可归集。让团队里不写代码的同事也能用它拉数、出报表、发布小工具
+- **懂游戏发行的数据链路**：做产品经理时设计过 [BI](https://github.com/chenminghuan-cn/bi-platform)、[创意中台](https://github.com/chenminghuan-cn/creative-hub)、[直播中台](https://github.com/chenminghuan-cn/live-ops-hub)；转写代码后又自己做了[付费预测回传](https://github.com/chenminghuan-cn/sps-postback)、[事件日志数仓](https://github.com/chenminghuan-cn/keeper)、[自动盯盘](https://github.com/chenminghuan-cn/ad-monitor)。从投放、归因到经营分析，整条链路都做过
+- **产品和工程一个人走完**：从把模糊的需求收敛成能验收的指标，到架构、前后端、K8s 运维，都自己来；习惯先跑通最小闭环，再往上加功能
+
 ## 主力项目：pi-cloud
 
 <a href="https://github.com/chenminghuan-cn/pi-cloud"><img src="https://raw.githubusercontent.com/chenminghuan-cn/pi-cloud/main/assets/banner.svg" alt="pi-cloud" width="100%"></a>
@@ -54,40 +60,63 @@
 
 一个人从 0 到 1：98 个接口、77 张表、60 个测试文件；沙箱唤醒从 30–40 秒降到 11 秒，应用镜像从 75 MB 降到 2.9 MB。
 
-## 工具类项目
+## 业务系统与工具
 
-都是工作中实际在用的系统，闭源，仓库里只有介绍文档。大致按体量和复杂度排序：
+都是工作中真实在用的系统，闭源，仓库里只有介绍文档。
 
-| 项目 | 做什么 | 技术栈 |
+### [OpsPanda](https://github.com/chenminghuan-cn/opspanda) · 私域运营的抖音自动化平台
+`Python` `FastAPI` `React` `PostgreSQL` `DrissionPage`
+
+一个运营团队要同时管很多个抖音号，原来是散落在各人电脑上的一堆浏览器窗口。OpsPanda 把账号托管到云电脑上，每台机器上跑探针：打开持久登录的 Chrome，直接从页面自己的网络请求和 WebSocket 消息里读数据入库；发私信这类动作，通过本机接口下发到对应的 iframe 里执行。团队之间数据隔离，成员分角色授权，私信、入群欢迎语、直播监控、跟播录制、创作数据和 DOU+ 分析都在一个网页里完成。
+
+### [SPS 策略回传](https://github.com/chenminghuan-cn/sps-postback) · 游戏新用户付费预测与分层回传
+`Python` `LightGBM` `FastAPI` `React` `ECharts`
+
+付费往往发生在注册几天之后，等真实数据回来，投放的最佳时机已经过了。SPS 每 5 分钟取一批刚注册的用户，按早期行为打分、分档，提前回传给广告平台；之后再回填每个人真实的付费，持续算各档位的准确率和召回率。模型离线训练，线上推理用纯 numpy 实现，部署包里不带 lightgbm、sklearn、pandas。
+
+### [Keeper](https://github.com/chenminghuan-cn/keeper) · 人和 Agent 都能直接问数的事件数仓
+`Node` `ClickHouse` `React` `AntV G6`
+
+游戏的原始事件日志只保留有限天数，字段都是 JSON 字符串，维度又散在别的系统里。Keeper 把它们分层收进 ClickHouse（stg → dwd → dws，外加一层维度和口径），全程幂等、可断点续跑。“口径也是数据”：事件定义、指标模板，连容易踩的坑都存在表里，Agent 查询前先读这些，再通过三个只读接口问留存、漏斗、付费。
+
+<br>
+
+| 项目 | 一句话 | 值得一提的地方 |
 |---|---|---|
-| [OpsPanda](https://github.com/chenminghuan-cn/opspanda) | 私域运营团队的抖音自动化平台：云电脑托管账号，探针自动采集数据、回私信、盯直播、录跟播，团队制权限 | Python · FastAPI · React · PostgreSQL · DrissionPage |
-| [SPS 策略回传](https://github.com/chenminghuan-cn/sps-postback) | 游戏新用户付费预测：注册后不久就给用户打分、分档，提前回传广告平台，再回填真实付费，持续算准确率和召回率 | Python · FastAPI · LightGBM（纯 numpy 推理）· React · ECharts |
-| [Keeper](https://github.com/chenminghuan-cn/keeper) | 游戏事件日志数仓：原始日志分层收进 ClickHouse，人能查，Agent 也能通过只读接口直接问数 | Node · ClickHouse · React · AntV G6 |
-| [自动盯盘助手](https://github.com/chenminghuan-cn/ad-monitor) | 广告指标触发阈值时，自动暂停计划、调预算、调拨资金，并推送飞书卡片；按角色做数据分级 | Python · FastAPI · React · 巨量 / 广点通 API |
-| [飞书数据同步](https://github.com/chenminghuan-cn/feishu-data-sync) | 六类数据源按计划同步到飞书多维表格和电子表格，解决了 serverless 上后台任务被回收的问题 | Python · FastAPI · React · 飞书 API |
-| [客服效能监测看板](https://github.com/chenminghuan-cn/cs-performance-dashboard) | 排班、绩效测算、会话数据、质检集中到一个看板，统一口径，环比异常自动提醒 | Node · React · PostgreSQL |
-| [指标目录助手](https://github.com/chenminghuan-cn/metric-catalog) | 维护 BI 指标和维度目录，整理成 Agent 可读的接口 | Node · React · PostgreSQL |
-| [微信公众号数据](https://github.com/chenminghuan-cn/wechat-mp-data) | 多个公众号的粉丝和文章数据每日同步、做阅读分析，定时推送到飞书 | Node · React · 微信 / 飞书 API |
-| [妙记助手](https://github.com/chenminghuan-cn/minutes-assistant) | 集中检索、查看、导出自己的飞书妙记 | Python · FastAPI · React |
-| [抖音浏览器池](https://github.com/chenminghuan-cn/douyin-browser-pool) | 多开 Chrome、持久登录态，脚本通过 cookie 或 CDP 直接复用 | Node · CDP · Playwright |
-| [水印解析](https://github.com/chenminghuan-cn/watermark-reveal) | 把截图里几乎看不见的水印放大到能读出来，纯前端 | React · Vite |
+| [自动盯盘助手](https://github.com/chenminghuan-cn/ad-monitor) | 广告指标一触发阈值，就自动暂停计划、调预算、调拨资金 | 应用里不存任何数据平台凭证，取数统一走平台网关；按角色做数据分级 |
+| [飞书数据同步](https://github.com/chenminghuan-cn/feishu-data-sync) | 六类数据源按计划同步进飞书表格 | 老系统迁到 serverless，业务代码基本不动，只换了数据库、配置、身份三层 |
+| [客服效能监测看板](https://github.com/chenminghuan-cn/cs-performance-dashboard) | 排班、绩效、会话、质检集中到一个看板，环比异常自动提醒 | 看板应用没有外部凭证，取数交给沙箱里的守护脚本，只有它一个写入口 |
+
+**小工具**：[指标目录助手](https://github.com/chenminghuan-cn/metric-catalog)（BI 指标整理成 Agent 可读的目录）· [微信公众号数据](https://github.com/chenminghuan-cn/wechat-mp-data) · [妙记助手](https://github.com/chenminghuan-cn/minutes-assistant) · [抖音浏览器池](https://github.com/chenminghuan-cn/douyin-browser-pool)（多开 Chrome，登录态通过 CDP 复用）· [水印解析](https://github.com/chenminghuan-cn/watermark-reveal)
 
 ## 产品经理时期的项目
 
-转写代码之前，我在游戏发行公司做产品经理，负责下面几套内部系统的产品设计。每个仓库里都有功能地图和产品架构图。
+转写代码之前，我在游戏发行公司做产品经理，负责下面几套内部系统的产品设计。其中投放、归因、BI、直播四套系统都是从 0 到 1 做起来的，后来成了公司投放和经营数据的事实标准，支撑年消耗 10 亿以上。
 
-| 项目 | 解决什么问题 | 关键设计 |
-|---|---|---|
-| [多租户业务平台](https://github.com/chenminghuan-cn/multi-tenant-platform) | 十几个业务系统统一登录、统一入口、统一管人和权限 | 功能权限和数据权限分两层；以项目为授权单位，可以开放给合作企业；全站水印 |
-| [BI 系统](https://github.com/chenminghuan-cn/bi-platform) | 投放、归因、游戏、素材、直播的数据口径统一，各角色自己取数 | 固定看板加自助看板；留存和 LTV 拆口径展示；订阅推送到群、嵌入飞书文档；假量分析 |
-| [创意中台](https://github.com/chenminghuan-cn/creative-hub) | 买量素材的生产、审核、入库、投放和复盘不再断档 | 项目规范和两道审批；素材统一编码；按标签复盘；直接从素材库批量建计划 |
-| [直播中台](https://github.com/chenminghuan-cn/live-ops-hub) | 直播间的互动数据和真实转化放到一块屏幕上 | 实时流量诊断；前端、投流、后端三类指标并排；评论、场记、热词对照复盘 |
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/chenminghuan-cn/multi-tenant-platform"><img src="https://raw.githubusercontent.com/chenminghuan-cn/multi-tenant-platform/main/assets/architecture.png" alt="多租户业务平台"></a><br><b><a href="https://github.com/chenminghuan-cn/multi-tenant-platform">多租户业务平台</a></b><br><sub>十几个业务系统共用一套账号、门户、组织和权限</sub></td>
+<td width="50%" valign="top"><a href="https://github.com/chenminghuan-cn/bi-platform"><img src="https://raw.githubusercontent.com/chenminghuan-cn/bi-platform/main/assets/architecture.png" alt="BI 系统"></a><br><b><a href="https://github.com/chenminghuan-cn/bi-platform">BI 系统</a></b><br><sub>统一口径，固定看板 + 自助看板，订阅推送到群</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/chenminghuan-cn/creative-hub"><img src="https://raw.githubusercontent.com/chenminghuan-cn/creative-hub/main/assets/architecture.png" alt="创意中台"></a><br><b><a href="https://github.com/chenminghuan-cn/creative-hub">创意中台</a></b><br><sub>素材从生产、审核、入库、投放到数据回流的闭环</sub></td>
+<td width="50%" valign="top"><a href="https://github.com/chenminghuan-cn/live-ops-hub"><img src="https://raw.githubusercontent.com/chenminghuan-cn/live-ops-hub/main/assets/architecture.png" alt="直播中台"></a><br><b><a href="https://github.com/chenminghuan-cn/live-ops-hub">直播中台</a></b><br><sub>直播间的互动数据和真实转化放在一块屏幕上</sub></td>
+</tr>
+</table>
+
+几套系统里反复用到的产品方法：
+
+- **先把“谁能看什么”抽成平台能力。** 权限拆成功能权限和数据权限两层，以项目为授权单位，再开放给合作企业，就成了多租户。业务应用只管业务
+- **口径先统一，再拆开给人看。** 同一个指标在任何看板里都是一个算法；但“留存”按账号、设备、角色算差别很大，就拆成单独的入口，不让人猜
+- **把割裂的数据接成闭环。** 素材的标签和投放数据接上，设计师就知道哪类素材在跑量；直播间的前端互动和后端付费放到一起，运营在直播中就能判断该不该加投
 
 ## 开源项目
 
-- [job-hunter-hub](https://github.com/chenminghuan-cn/job-hunter-hub)：个人应聘中台。8 个招聘渠道的岗位由 Agent 采集入库，用 A2A 接口和分权限的工具做多 Agent 协作 · `Python` `FastAPI` `React`
-- [pi-web](https://github.com/chenminghuan-cn/pi-web)：Codex 风格的 π Web UI，在浏览器里浏览、fork、驱动 agent 会话 · `Node`
-- [pi-session-index](https://github.com/chenminghuan-cn/pi-session-index)：给 π 的会话建 SQLite 索引，406 个会话的加载从 5.9s 降到 8ms · `Node` `SQLite`
+**[job-hunter-hub](https://github.com/chenminghuan-cn/job-hunter-hub)** · 我自己的应聘中台 `Python` `FastAPI` `React`
+
+8 个招聘渠道的岗位由我自己的 Agent 采集进来，中台负责幂等入库、状态机、JD 匹配预审和定制简历。对外用 A2A JSON-RPC，每个 Agent 有独立的 HMAC 签名，工具按权限分发：采集 Agent 碰不到联系人，预审 Agent 改不了原始数据。
+
+π 生态的小工具：[pi-web](https://github.com/chenminghuan-cn/pi-web)（Codex 风格的 Web UI）· [pi-session-index](https://github.com/chenminghuan-cn/pi-session-index)（会话加载从 5.9s 降到 8ms）
 
 ## 技术栈
 
@@ -107,10 +136,8 @@
 
 ## 一点背景
 
-- **2021 - 至今**：投放 / 归因 / BI / 直播四套内部系统从 0 到 1，成为公司投放与经营数据的事实标准，支撑年消耗 10 亿+
-- **2026**：从 AI 产品交付转到独立开发 Agent 中台；期间做过 AI 出海产品（日语 / 繁中）从立项到投放验证
-- 擅长把模糊的业务诉求收敛成可验收的指标；习惯先验证最小闭环，再把 AI 能力翻译成企业能接受的安全边界
-- 自己喜欢的活：让 Agent 自己长出可部署的应用（生成 → 预览 → 版本化 → 回滚 → 自检）
+- **2026**：从 AI 产品交付转到独立开发 Agent 中台；期间做过一款面向日语和繁中市场的 AI 产品，从立项一直做到投放验证
+- 最喜欢的活：让 Agent 自己长出能部署的应用，生成、预览、版本化、回滚、自检全流程
 
 <div align="center">
 <sub>用 <a href="https://github.com/chenminghuan-cn/job-hunter-hub">job-hunter-hub</a> 管着自己的求职流程 · 想聊 Agent 平台 / AI 应用落地，邮件最快</sub>
