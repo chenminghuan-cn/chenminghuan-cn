@@ -3,7 +3,7 @@
 <h1>陈明欢 · chenminghuan-cn</h1>
 
 <p><b>Agent 工程（运行时 · 沙箱 · 评测） · AI 产品 0→1</b><br>
-产品出身，现在自己写系统 —— 从需求、架构、前后端到 K8s 运维一个人走完。</p>
+产品出身，现在用 coding agent 做系统 —— 代码全部由 AI 编写，我负责需求、方案取舍、验收和线上排障。</p>
 
 <p><sub><i>Product manager turned engineer. I built pi-cloud solo: every teammate gets a Kubernetes sandbox with an AI agent, a terminal and a real browser. Credentials never enter the sandbox, risky actions need a human to approve, and every skill change is regression-tested before release. Before that, I designed the BI, attribution and live-streaming systems of a game publisher.</i></sub></p>
 
@@ -66,7 +66,7 @@
 - **跑在生产上**：技能网关每天约 72 万次调用（含微应用后台任务），每次都有审计记录。看门狗分空闲、单工具、单轮三档；硬上限曾设成 12 分钟，把调研任务整轮砍断重跑，后来才调到现在的值（[细节](https://github.com/chenminghuan-cn/pi-cloud#agent-跑起来以后超时重试和接入)）
 - **多 Agent 目标模式**：同一条调研需求，比普通会话慢 4.7 倍、贵 2.5 倍，但引用来源多 2.7 倍，“未核实”的标注多 4.2 倍。所以它只给值得这个成本的任务用
 
-一个人从 0 到 1，公司内部使用：95 个账号，工作日每天 20～30 人在用，用户自己发布了 70 个在线微应用。
+我一个人带着 coding agent 从 0 到 1（代码全部由 AI 编写），公司内部使用：95 个账号，工作日每天 20～30 人在用，用户自己发布了 70 个在线微应用。
 
 ## 业务系统与工具
 
