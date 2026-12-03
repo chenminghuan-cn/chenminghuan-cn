@@ -91,6 +91,7 @@
 
 | 项目 | 一句话 | 值得一提的地方 |
 |---|---|---|
+| [流失预警流水线](https://github.com/chenminghuan-cn/churn-pipeline) | 每天给付费玩家算一份未来 7 天的流失名单，推到飞书 | 取数、训练、漂移闸门、入库、推送全是配置；严重漂移时结果不入库 |
 | [自动盯盘助手](https://github.com/chenminghuan-cn/ad-monitor) | 广告指标一触发阈值，就自动暂停计划、调预算、调拨资金 | 应用里不存任何数据平台凭证，取数统一走平台网关；按角色做数据分级 |
 | [飞书数据同步](https://github.com/chenminghuan-cn/feishu-data-sync) | 六类数据源按计划同步进飞书表格 | 老系统迁到 serverless，业务代码基本不动，只换了数据库、配置、身份三层 |
 | [客服效能监测看板](https://github.com/chenminghuan-cn/cs-performance-dashboard) | 排班、绩效、会话、质检集中到一个看板，环比异常自动提醒 | 看板应用没有外部凭证，取数交给沙箱里的守护脚本，只有它一个写入口 |
