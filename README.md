@@ -15,19 +15,44 @@
 
 ## 主力项目：pi-cloud
 
+<a href="https://github.com/chenminghuan-cn/pi-cloud"><img src="https://raw.githubusercontent.com/chenminghuan-cn/pi-cloud/main/assets/banner.svg" alt="pi-cloud" width="100%"></a>
+
 ### [pi-cloud](https://github.com/chenminghuan-cn/pi-cloud) · 一人一台云端 AI 工作站
 `TypeScript` `Node` `React` `Kubernetes` `PostgreSQL` · 闭源，仓库里是介绍文档
 
-把 coding agent 搬到云上，给团队里每个人一台自己的沙箱：左边和 Agent 对话，右边是终端、文件和完整的 Chrome，Agent 和人用同一台机器。
-上面还有技能市场、多 Agent 编排的目标模式、定时任务，以及 Agent 写完就能发布上线的微应用。下面这些工具，大部分就是跑在它上面的微应用。
+把 coding agent 搬到云上，给团队里每个人一台自己的沙箱。团队里大部分人（运营、分析、策划）不会装 Agent，也没有模型 key。在 pi-cloud 里，他们打开网页登录，就有一台环境装好的云端机器：左边和 Agent 对话，右边是终端、文件和完整的 Chrome，Agent 和人用的是同一台机器。
 
-做这个平台时，我最在意的是让企业内网能接受 Agent，靠的是三件事：
+平时的用法：让它拉一份数据，算一算，画个图，出一份 Excel 或 PDF；或者让它写一个小工具页面，直接发布成内部应用。下面的工具类项目，大部分就是这样跑在它上面的微应用。
 
-- **凭据不出平台**：模型 key、内部系统签名、媒体账户密钥都不进沙箱，由平台反代，按应用和技能分别鉴权后转发
-- **权限可收敛**：应用权限和代码权限隔离，技能网关对每个内部系统单独鉴权，不给 Agent 一把万能钥匙
+<img src="https://raw.githubusercontent.com/chenminghuan-cn/pi-cloud/main/assets/architecture.png" alt="pi-cloud 架构" width="100%">
+
+**工作台里有什么**
+
+| | |
+|---|---|
+| 对话 | 切换模型、贴图片，技能可以直接引用进输入框；产出的文件自动变成卡片，可以预览、下载 |
+| 终端 · 文件 · 浏览器 | 真正的 PTY，关掉网页进程还在；沙箱里跑完整的 Chrome，登录态一直保留，Agent 也能操作 |
+| 技能市场 | 数据查询、报表、Office 文档、画图，装上就能用；技能上架要审核，分测试和正式两个通道 |
+| 目标模式 | 大任务拆成几个子会话并行跑，最后由单独一轮负责验收 |
+| 定时任务 | 写一句要做的事，再设一个时间，到点自动开一个会话去执行 |
+| 微应用 | Agent 写好的应用一键发布，每个应用一个 git 仓库，只能从主干发布 |
+| 管理后台 | 人员、角色权限、模型和积分计费、调用日志；全站带姓名水印 |
+
+**让企业内网能接受 Agent，靠的是三件事**
+
+- **凭据不出平台**：模型 key、内部系统签名、媒体账户密钥都不进沙箱。沙箱只拿一个会过期的会话令牌，所有调用由控制面转发，按应用和技能分别鉴权
+- **权限可收敛**：销毁沙箱、删人、改权限、调积分这类高风险操作，在接口层直接拒绝 Agent；Agent 要写数据库，得先提交，等人点同意后才执行
 - **成本可归集**：对外只开 OpenAPI，个人密钥加白名单准入，每次调用和花费都能追溯
 
-一个人从 0 到 1：98 个接口、77 张表、60 个测试文件；沙箱唤醒从 30–40 秒降到 11 秒，镜像包从 75 MB 降到 2.9 MB。
+**几个做对了的决定**
+
+- **沙箱状态改成调和模式**：数据库只记“想要什么”，集群里实际是什么每次现查，由一个调和器统一执行。触发入口再多，状态也不会对不上
+- **不用就休眠，盘留着**：空闲时释放算力，只保留云盘；下次打开自动唤醒，文件和浏览器登录态都在
+- **镜像拆成三层**：运行时、应用代码、重依赖分开，平时只发很薄的应用层；样式改成在反向代理时注入，几秒钟全量生效
+- **产出了哪些文件，不靠模型猜**：看工具调用记录和执行前后的文件差异，再按规则过滤；模型只负责起标题
+- **技能改版前先跑测评**：同一批题，新旧版本各跑一遍，按规则打分（结果对不对、有没有编造、有没有乱动数据），不让模型给模型打分
+
+一个人从 0 到 1：98 个接口、77 张表、60 个测试文件；沙箱唤醒从 30–40 秒降到 11 秒，应用镜像从 75 MB 降到 2.9 MB。
 
 ## 工具类项目
 
@@ -60,27 +85,9 @@
 
 ## 开源项目
 
-### [job-hunter-hub](https://github.com/chenminghuan-cn/job-hunter-hub)
-`Python` `FastAPI` `React` `SQLite` · 个人**应聘中台**
-
-8 个招聘渠道（猎聘 / BOSS / 领英 / 小红书 / X / 脉脉 / 即刻 / 公众号）的岗位由自己的 Agent 采集进来，
-中台负责幂等入库、四套状态机（岗位 / 公司 / 联系人 / 渠道）、JD 匹配预审、按岗位定制简历。
-对外接口用 A2A JSON-RPC，每个 Agent 有独立的 HMAC 签名，工具按权限分发：采集 Agent 碰不到联系人，
-舆情和预审 Agent 改不了采集侧的原始事实。
-
-<img src="https://raw.githubusercontent.com/chenminghuan-cn/job-hunter-hub/main/docs/screenshots/dashboard.png" width="800">
-
----
-
-### [pi-web](https://github.com/chenminghuan-cn/pi-web)
-`JavaScript` `Node` · Codex 风格的 Web UI for π
-
-在浏览器里浏览、fork、驱动你的 agent 会话，不用守着终端。
-
-### [pi-session-index](https://github.com/chenminghuan-cn/pi-session-index)
-`JavaScript` `SQLite` · 给 π 的 JSONL 会话建索引
-
-406 个会话的加载从 **5.9s 降到 8ms**，完全不改动 π 本身。
+- [job-hunter-hub](https://github.com/chenminghuan-cn/job-hunter-hub)：个人应聘中台。8 个招聘渠道的岗位由 Agent 采集入库，用 A2A 接口和分权限的工具做多 Agent 协作 · `Python` `FastAPI` `React`
+- [pi-web](https://github.com/chenminghuan-cn/pi-web)：Codex 风格的 π Web UI，在浏览器里浏览、fork、驱动 agent 会话 · `Node`
+- [pi-session-index](https://github.com/chenminghuan-cn/pi-session-index)：给 π 的会话建 SQLite 索引，406 个会话的加载从 5.9s 降到 8ms · `Node` `SQLite`
 
 ## 技术栈
 
