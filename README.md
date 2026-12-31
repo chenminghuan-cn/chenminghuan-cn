@@ -2,13 +2,13 @@
 
 <h1>陈明欢 · chenminghuan-cn</h1>
 
-<p><b>Agent 工程（运行时 · 沙箱 · 评测） · AI 产品 0→1</b><br>
-产品出身，现在用 coding agent 做系统 —— 代码全部由 AI 编写，我负责需求、方案取舍、验收和线上排障。</p>
+<p><b>Agent 工程（Harness · 多端运行时 · 评测闭环） · AI 产品 0→1</b><br>
+产品出身，以 AI Coding 驱动研发交付 —— 独立主导需求拆解、架构取舍、评测验收与线上排障。</p>
 
-<p><sub><i>Product manager turned engineer. I built pi-cloud solo: every teammate gets a Kubernetes sandbox with an AI agent, a terminal and a real browser. Credentials never enter the sandbox, risky actions need a human to approve, and every skill change is regression-tested before release. Before that, I designed the BI, attribution and live-streaming systems of a game publisher.</i></sub></p>
+<p><sub><i>Product manager turned Agent engineer. I built pi-cloud solo across Web cloud sandboxes (Kubernetes) and a cross-platform Electron desktop client (macOS/Windows) with dual-track hot/in-place self-updates. Credentials never enter the runtime, risky actions (including fund transfers) are refused at the API layer, and production quality is governed by an L0–L3 eval warehouse, dual-engine diagnostics, overlay-mounted sandbox verification, and a 170-case regression bank. Before that, I designed the BI, attribution and live-streaming systems of a game publisher.</i></sub></p>
 
 <p>
-  <a href="mailto:chenminghuan.cn@gmail.com"><img src="https://img.shields.io/badge/chenminghuan.cn@gmail.com-EA4335?logo=gmail&logoColor=white" alt="email"></a>
+  <a href="mailto:me@chenminghuan.com"><img src="https://img.shields.io/badge/me@chenminghuan.com-1664FF?logo=gmail&logoColor=white" alt="email"></a>
   <a href="https://chenminghuan.com"><img src="https://img.shields.io/badge/blog-chenminghuan.com-4f46e5" alt="blog"></a>
   <img src="https://img.shields.io/badge/武汉-555" alt="location">
 </p>
@@ -17,16 +17,16 @@
 
 ## 我擅长的事
 
-- **Agent 运行时与沙箱**：每人一个隔离的执行环境，按“申请 → 运行 → 空闲回收 → 自动唤醒”管理生命周期；沙箱状态由一个调和器统一驱动，工具调用都经过网关逐个鉴权，凭据不进沙箱；固定任务可以配成只有 A2A 接口的专用智能体。见 [pi-cloud](https://github.com/chenminghuan-cn/pi-cloud)
-- **Agent 评测与成本**：新旧技能版本配对测评，规则评分器专门抓“假完成”和越权。一次技能升级，客服类题目的单题请求数从 24～90 次降到约 2.6 次，每次成功的 token 从约 20.8 万降到约 8.5 万。多 Agent 编排上线前，也先实测过耗时和成本
-- **把 AI 用进真实业务**：做过游戏发行的 [BI](https://github.com/chenminghuan-cn/bi-platform)、[创意中台](https://github.com/chenminghuan-cn/creative-hub)、[直播中台](https://github.com/chenminghuan-cn/live-ops-hub) 的产品经理；转写代码后做了[付费预测回传](https://github.com/chenminghuan-cn/sps-postback)、[人和 Agent 都能问数的数仓](https://github.com/chenminghuan-cn/keeper)、[抖音自动化平台](https://github.com/chenminghuan-cn/opspanda)。从需求收敛到上线运维，一个人走完
+- **Agent Harness 与多端运行时**：Web 侧每人一个隔离 K8s 云沙箱，按“申请 → 运行 → 空闲回收 → 自动唤醒”管理生命周期，Operator 式唯一调和器驱动状态；桌面侧补齐 Electron 跨端客户端（macOS arm64/x64 & Windows x64 纯本地工作区 + Runtime/Shell 双轨热更）；凭据零进沙箱，所有工具调用经网关按技能逐个鉴权。见 [pi-cloud](https://github.com/chenminghuan-cn/pi-cloud)
+- **Agent 评测数仓与闭环治理**：按 L0–L3 四档保真度建 `dim→dwd→dws/ads` 评估数仓与独立评估微应用，双引擎线上诊断近 3 周覆盖 7,137 会话 / 1.1 万轮 / 9 万+ 工具调用；问题台账 267 条 → 只读覆盖层隔离沙箱模拟验收 → 闭环上线 76 条，沉淀 170 道长期回归题。技能配对 A/B 评测将客服请求从 24～90 次降到约 2.6 次，token 从约 20.8 万降到约 8.5 万
+- **把 AI 用进真实业务**：做过游戏发行的 [BI](https://github.com/chenminghuan-cn/bi-platform)、[创意中台](https://github.com/chenminghuan-cn/creative-hub)、[直播中台](https://github.com/chenminghuan-cn/live-ops-hub) 的产品经理；转工程后独立交付[付费预测回传](https://github.com/chenminghuan-cn/sps-postback)（纯 numpy 推理 AUC 0.807）、[人和 Agent 都能问数的数仓](https://github.com/chenminghuan-cn/keeper)、[抖音自动化平台](https://github.com/chenminghuan-cn/opspanda)与[投放资金风控](https://github.com/chenminghuan-cn/ad-monitor)。从需求收敛到上线运维，一个人走完
 
 ## 主力项目：pi-cloud
 
 <a href="https://github.com/chenminghuan-cn/pi-cloud"><img src="https://raw.githubusercontent.com/chenminghuan-cn/pi-cloud/main/assets/banner.svg" alt="pi-cloud" width="100%"></a>
 
-### [pi-cloud](https://github.com/chenminghuan-cn/pi-cloud) · 一人一台云端 AI 工作站
-`TypeScript` `Node` `React` `Kubernetes` `PostgreSQL` · 闭源，仓库里是介绍文档
+### [pi-cloud](https://github.com/chenminghuan-cn/pi-cloud) · 多端企业级 AI 工作站（Web 云沙箱 + macOS / Windows 桌面端）
+`TypeScript` `Node` `React` `Electron` `Kubernetes` `PostgreSQL` · 闭源，仓库里是介绍文档
 
 把 coding agent 搬到云上，给团队里每个人一台自己的沙箱。团队里大部分人（运营、分析、策划）不会装 Agent，也没有模型 key。在 pi-cloud 里，他们打开网页登录，就有一台环境装好的云端机器：左边和 Agent 对话，右边是终端、文件和完整的 Chrome，Agent 和人用的是同一台机器。
 
@@ -41,7 +41,7 @@
 | 对话 | 切换模型、贴图片，技能可以直接引用进输入框；产出的文件自动变成卡片，可以预览、下载 |
 | 终端 · 文件 · 浏览器 | 真正的 PTY，关掉网页进程还在；沙箱里跑完整的 Chrome，登录态一直保留，Agent 也能操作 |
 | 技能市场 | 数据查询、报表、Office 文档、画图，装上就能用；技能上架要审核，分测试和正式两个通道 |
-| 目标模式 | 大任务拆成几个子会话并行跑，最后由单独一轮负责验收 |
+| 跨平台桌面端 | Electron 客户端（macOS arm64/x64 & Windows x64）纯本地工作区，零云算力直连本机目录，支持 Runtime 热更 + Shell 原地自更新 |
 | 定时任务 | 写一句要做的事，再设一个时间，到点自动开一个会话去执行 |
 | 微应用 | Agent 写好的应用一键发布，每个应用一个 git 仓库，只能从主干发布 |
 | 管理后台 | 人员、角色权限、模型和积分计费、调用日志；全站带姓名水印 |
@@ -49,7 +49,7 @@
 **让企业内网能接受 Agent，靠的是三件事**
 
 - **凭据不出平台**：模型 key、内部系统签名、媒体账户密钥都不进沙箱。沙箱只拿一个会过期的会话令牌，所有调用由控制面转发，按应用和技能分别鉴权
-- **权限可收敛**：销毁沙箱、删人、改权限、调积分这类高风险操作，在接口层直接拒绝 Agent；Agent 要写数据库，得先提交，等人点同意后才执行
+- **权限可收敛**：销毁沙箱、删人、改权限、调积分及资金划转这类高风险操作，在接口层直接拒绝 Agent；Agent 要写数据库，得先提交，等人点同意后才执行
 - **成本可归集**：对外只开 OpenAPI，个人密钥加白名单准入，每次调用和花费都能追溯
 
 **几个做对了的决定**
@@ -57,16 +57,17 @@
 - **沙箱状态改成调和模式**：数据库只记“想要什么”，集群里实际是什么每次现查，由一个调和器统一执行。触发入口再多，状态也不会对不上
 - **不用就休眠，盘留着**：空闲时释放算力，只保留云盘；下次打开自动唤醒，文件和浏览器登录态都在
 - **镜像拆成三层**：运行时、应用代码、重依赖分开，平时只发很薄的应用层；样式改成在反向代理时注入，几秒钟全量生效
-- **产出了哪些文件，不靠模型猜**：看工具调用记录和执行前后的文件差异，再按规则过滤；模型只负责起标题
-- **技能改版前先跑测评**：同一批题，新旧版本各跑一遍，按规则打分（结果对不对、有没有编造、有没有乱动数据），不让模型给模型打分
+- **把可靠性下沉为确定性运行时护栏**：产物基于工具轨迹和文件 diff 确定性生成；脚本自测真执行、报错原样回显、交付卡合规与单轮步数耗时全部在运行时校验，未通过自动打回
+- **评测与治理闭环**：L0–L3 保真度评估数仓 + 双引擎线上诊断 + 只读覆盖层隔离沙箱模拟验收（免重建镜像）+ 170 道长期回归题库，每次改动都有客观度量和回归兜底
 
-**测出来的数据**（详见 [README](https://github.com/chenminghuan-cn/pi-cloud#技能怎么测一套本地测评系统)）
+**测出来的数据与演进**（详见 [pi-cloud README](https://github.com/chenminghuan-cn/pi-cloud#评测与闭环治理从离线-ab-到线上诊断与自动回归)）
 
-- **技能测评**：新旧版本跑同一批题，评分器是纯函数，查四类问题：结果对不对、证据是不是真的、有没有越权、请求多不多。标准答案由参考查询在测试前后现场算
-- **跑在生产上**：技能网关每天约 72 万次调用（含微应用后台任务），每次都有审计记录。看门狗分空闲、单工具、单轮三档；硬上限曾设成 12 分钟，把调研任务整轮砍断重跑，后来才调到现在的值（[细节](https://github.com/chenminghuan-cn/pi-cloud#agent-跑起来以后超时重试和接入)）
-- **多 Agent 目标模式**：同一条调研需求，比普通会话慢 4.7 倍、贵 2.5 倍，但引用来源多 2.7 倍，“未核实”的标注多 4.2 倍。所以它只给值得这个成本的任务用
+- **线上评测与闭环治理**：15 条零成本链路规则与卡片校验近 3 周覆盖 **7,137 会话 / 1.1 万轮 / 9 万+ 工具调用**（工作日 DAU/月活黏性 **52%+**、三周活跃 **80.9%**、工具成功率 **96.3%**）；累计沉淀 **267 条**问题台账、**168 单**优化工单、经隔离沙箱模拟验收并上线 **76 条**、自动沉淀 **170 道**回归题；补齐输入完整性硬门禁（防孤儿链路误判毒性）与 PII 排除内部路径（修前 35 条误中 27 条）
+- **跨平台桌面端与双轨热更**：支持 `mac-arm64` / `mac-x64` / `win-x64`，Runtime 秒级热替换 + Shell SHA256 原地自更新；解决 macOS 固定自签证书防重弹系统权限、Windows 卸载项缺 `InstallLocation` 致 per-machine 双装升级失效等深坑
+- **跑在生产上**：技能网关每天约 **72 万次**调用（托管 48 个业务技能，含微应用后台任务），每次均有审计留痕；看门狗分空闲 / 单工具 / 单轮三档（5 / 10 / 20 分钟）
+- **多 Agent 目标模式（已下线）**：实测同一条调研需求比普通会话慢 **4.7 倍**、贵 **2.5 倍**，2026 年 12 月底基于实测 ROI 正式下线并清理代码，聚焦多端主干与确定性护栏
 
-我一个人带着 coding agent 从 0 到 1（代码全部由 AI 编写），公司内部使用：95 个账号，工作日每天 20～30 人在用，用户自己发布了 70 个在线微应用。
+我一个人 4 个月独立完成 0→1（AI Coding 驱动研发），公司内部使用：61 人月活（工作日平均 DAU 33 人），用户自己发布了 70 个在线微应用。
 
 ## 业务系统与工具
 
@@ -129,6 +130,7 @@
   <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white">
   <img src="https://img.shields.io/badge/Node.js-5FA04E?logo=nodedotjs&logoColor=white">
   <img src="https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black">
+  <img src="https://img.shields.io/badge/Electron-47848F?logo=electron&logoColor=white">
   <img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white">
   <img src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white">
   <img src="https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white">
